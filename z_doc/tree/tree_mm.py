@@ -8,7 +8,7 @@ EXCLUDE = {".git", ".github", ".vscode", ".venv", "node_modules", "__pycache__"}
 # ---------------------------------------------------------
 def tree_markmap(path, indent=0):
     entries = [e for e in os.listdir(path) if e not in EXCLUDE]
-    
+
     # Séparer dossiers et fichiers
     dirs = [e for e in entries if os.path.isdir(os.path.join(path, e))]
     files = [e for e in entries if not os.path.isdir(os.path.join(path, e))]

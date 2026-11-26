@@ -80,7 +80,7 @@ Pour le dev, possibilité de démarrer 100% en local ou 100% en Docker. Dans les
   - [Processes Démarrage](#processes-démarrage)
     - [Local](#local)
     - [Arrêter les services](#arrêter-les-services)
-    - [Docker](#docker)
+    - [Avec Docker (Recommandé)](#avec-docker-recommandé)
       - [Lancer Docker-desktop + Containers](#lancer-docker-desktop--containers)
       - [Déploiement VPS (prod)](#déploiement-vps-prod)
       - [VPS multi‑domaines (Docker‑native)](#vps-multidomaines-dockernative)
@@ -99,7 +99,6 @@ Pour le dev, possibilité de démarrer 100% en local ou 100% en Docker. Dans les
   - [Roadmap (BP - Battle Plan - Fil directeur unique)](#roadmap-bp---battle-plan---fil-directeur-unique)
   - [Notes](#notes)
 
-<!-- /TOC -->
 <!-- /TOC -->
 
 ## Processes Démarrage
@@ -162,19 +161,23 @@ OU, 'à la main' :
       Installer : npm i (dans frontend)
     * Lancer : npm run dev
 
-### Docker
+### Avec Docker (Recommandé)
 
 #### Lancer Docker-desktop + Containers
 
-Note: Avoir fait fonctionné l'App en mode local au préalable
+Note: Avoir fait fonctionné l'App un fois en mode local au préalable.
 
 Dans racine (Dev):
 
+```bash
 docker compose -f docker-compose.dev.yml up --build -d
+```
 
 OU (Prod):
 
+```bash
 docker compose -f docker-compose.prod.yml up --build -d
+```
 
 Note rapide : `docker.bat`
 
