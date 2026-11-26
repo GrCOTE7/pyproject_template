@@ -107,6 +107,10 @@ function calculateWinner(squares) {
 }
 
 export default function TicTacToe() {
+  useEffect(() => {
+    setDocumentTitle("Tic Tac Toe");
+  }, []);
+
   // const [xIsNext, setXIsNext] = useState(true);
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
