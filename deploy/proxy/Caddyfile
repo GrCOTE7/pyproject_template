@@ -21,6 +21,15 @@ www.cryptosgeeks.com {
   }
 }
 
+# Freqtrade (UI + API) — conteneur ft_freqtrade, réseau docker `proxy`.
+# Authentification assurée par l'API Freqtrade (ftadmin + mot de passe du .env).
+ft.cryptosgeeks.com {
+  import security_headers
+  handle {
+    reverse_proxy ft_freqtrade:8000
+  }
+}
+
 cote7.com {
   import security_headers
   handle /api* {
