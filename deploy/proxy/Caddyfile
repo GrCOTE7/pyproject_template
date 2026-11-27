@@ -30,14 +30,6 @@ ft.cryptosgeeks.com {
   }
 }
 
-# Freqtrade — instance utilisateur u001 (Str001), conteneur ft_u001.
-u001.ft.cryptosgeeks.com {
-  import security_headers
-  handle {
-    reverse_proxy ft_u001:8000
-  }
-}
-
 cote7.com {
   import security_headers
   handle /api* {
