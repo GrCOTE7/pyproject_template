@@ -21,13 +21,25 @@ www.cryptosgeeks.com {
   }
 }
 
-# Freqtrade (UI + API) — conteneur ft_freqtrade, réseau docker `proxy`.
+# Freqtrade — deux bots (v2), réseau docker `proxy`, aucun port publié.
 # Authentification assurée par l'API Freqtrade (ftadmin + mot de passe du .env).
-ft.cryptosgeeks.com {
+fts.cryptosgeeks.com {
   import security_headers
   handle {
-    reverse_proxy ft_freqtrade:8000
+    reverse_proxy ft-swing:8000
   }
+}
+
+fti.cryptosgeeks.com {
+  import security_headers
+  handle {
+    reverse_proxy ft-intraday:8000
+  }
+}
+
+# Ancienne URL : redirection permanente vers le bot swing.
+ft.cryptosgeeks.com {
+  redir https://fts.cryptosgeeks.com{uri} permanent
 }
 
 cote7.com {
@@ -65,4 +77,3 @@ www.cote7.com {
 gsm.cote7.com {
     reverse_proxy gsm_caddy:7777
 }
-
