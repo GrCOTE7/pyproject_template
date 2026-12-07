@@ -42,6 +42,17 @@ ft.cryptosgeeks.com {
   redir https://fts.cryptosgeeks.com{uri} permanent
 }
 
+# FreqHub — tableau de bord multi-bots des quatre bots Freqtrade de /opt/ft.
+# Le frontend nginx sert la SPA et proxifie /api + /socket.io vers
+# freqhub-backend:3001 (réseau interne de la stack freqhub). Caddy ne joint
+# que ce frontend : le backend et Valkey ne sont pas exposés.
+fh.cryptosgeeks.com {
+  import security_headers
+  handle {
+    reverse_proxy freqhub-frontend:80
+  }
+}
+
 cote7.com {
   import security_headers
   handle /api* {
